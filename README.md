@@ -47,8 +47,13 @@ license and terms.
 ```
 
 On first start, choose a VNC password when prompted. VNC's password format
-supports at most 8 characters; use 6–8 characters. The password file is stored
-with owner-only permissions outside the repository.
+supports at most 8 characters. To reuse a password without an interactive
+prompt in new Codespaces, add a repository Codespaces secret under **Settings
+→ Secrets and variables → Codespaces** named `BROWSEROS_VNC_PASSWORD`. It must
+contain 6–8 printable ASCII characters. The secret is applied each time the
+desktop starts, and the password file is stored with owner-only permissions
+outside the repository. Restart an existing Codespace after adding the secret.
+Do not put the password in the repository.
 
 Open the **noVNC web page**:
 

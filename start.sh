@@ -63,7 +63,13 @@ if [[ -f "$STATE_DIR/xvfb.pid" ]] && pid_is_running "$(cat "$STATE_DIR/xvfb.pid"
     die "Display $DISPLAY_NAME is already active but this project does not own its services. Stop the existing desktop or select another display and ports."
 fi
 
-if [[ ! -s "$VNC_PASSWORD_FILE" ]]; then
+if [[ -v BROWSEROS_VNC_PASSWORD ]]; then
+    password="$BROWSEROS_VNC_PASSWORD"
+    [[ "$password" =~ ^[!-~]{6,8}$ ]] ||
+        die 'BROWSEROS_VNC_PASSWORD must contain 6-8 printable ASCII characters (VNC only uses up to 8).'
+    x11vnc -storepasswd "$password" "$VNC_PASSWORD_FILE" >/dev/null
+    unset password
+elif [[ ! -s "$VNC_PASSWORD_FILE" ]]; then
     [[ -t 0 ]] || die "No VNC password file found at $VNC_PASSWORD_FILE; run ./start.sh in a terminal once to set one."
     while true; do
         read -r -s -p 'Choose a VNC password (6-8 characters): ' password
